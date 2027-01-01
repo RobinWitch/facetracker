@@ -1,0 +1,12 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 104
+include = ["outputs/facetracker/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["outputs/facetracker/tests"]
+pythonpath = ["outputs"]
+addopts = "-p no:cacheprovider"
