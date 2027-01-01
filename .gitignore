@@ -1,7 +1,5 @@
 # The working tree is also used for local recordings, logs, test data and UE builds.
 /work/
-/arkit_tracker/
-/metahuman_facetracker/
 /outputs/*
 !/outputs/docs/
 !/outputs/facetracker/
@@ -30,7 +28,6 @@ Binaries/
 DerivedDataCache/
 Intermediate/
 Saved/
-Models/
 *.dll
 *.exe
 *.onnx
@@ -46,3 +43,12 @@ Models/
 *.mov
 *.wmv
 *.avi
+
+# Only these shipped weights, canonical rig probes and native libraries belong in Git.
+!/outputs/facetracker/inference/models/FaceDetector.onnx
+!/outputs/facetracker/inference/models/HeadPoseTracker.onnx
+!/outputs/facetracker/inference/models/GenericRigSolver.onnx
+!/outputs/facetracker/inference/models/tongue_keypoint.onnx
+!/outputs/facetracker/inference/models/landmark_basis.npz
+!/outputs/facetracker/inference/native/sampling.dll
+!/outputs/facetracker/inference/native/gpu_tracker.dll

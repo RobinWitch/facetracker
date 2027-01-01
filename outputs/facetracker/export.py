@@ -52,7 +52,14 @@ def arguments(argv=None):
     )
     parser.add_argument("--csv", type=Path, help="输出文件。省略时在 outputs/runs 新建目录")
     parser.add_argument("--subtract-neutral", action="store_true", help="扣除个人的 ARKit 输出基线")
-    parser.add_argument("--first", action="store_true", help="B 只做首轮拟合，仍需 UE 采样基")
+    passes = parser.add_mutually_exclusive_group()
+    passes.add_argument(
+        "--first", action="store_false", dest="refine", help="B 使用内置变形基，只做首轮拟合，无需 UE"
+    )
+    passes.add_argument(
+        "--refine", action="store_true", help="B 强制使用 UE 反馈。省略时根据本机 UE 和资产自动选择"
+    )
+    parser.set_defaults(refine=None)
     parser.add_argument("--no-shape", action="store_true", help="B 不补偿个人静态脸型")
     add_common_arguments(parser)
     args = parser.parse_args(argv)
@@ -60,8 +67,8 @@ def arguments(argv=None):
         parser.error("MetaHuman 直接输出 251 条曲线，请移除 ARKit 解算参数。")
     if args.format == "arkit52" and not args.method:
         parser.error("ARKit 52 需要 --method curve 或 --method landmark。")
-    if (args.first or args.no_shape) and args.method != "landmark":
-        parser.error("--first 和 --no-shape 仅适用于 --method landmark。")
+    if (args.refine is not None or args.no_shape) and args.method != "landmark":
+        parser.error("--first、--refine 和 --no-shape 仅适用于 --method landmark。")
     return args
 
 
@@ -69,14 +76,13 @@ def create_tracker(args):
     from .trackers import ARKit52Tracker, MetaHumanTracker
 
     if args.format == "metahuman":
-        return MetaHumanTracker(repo=args.repo)
+        return MetaHumanTracker()
     return ARKit52Tracker(
         method=args.method,
-        repo=args.repo,
         engine=args.engine,
         subtract_neutral=args.subtract_neutral,
         correct_shape=not args.no_shape,
-        refine=not args.first,
+        refine=args.refine,
         revised=not args.legacy,
     )
 
@@ -117,7 +123,10 @@ def export(args) -> Path:
     if target.exists():
         raise FileExistsError(f"已存在 {target}，请指定其他 --csv 文件名。")
     print(f"{source.name} → {label}", flush=True)
-    with open_video(source) as (capture, fps), create_tracker(args) as tracker:
+    tracker = create_tracker(args)
+    if args.method == "landmark":
+        print("B 使用 UE 二次反馈" if tracker.refine else "B 使用内置变形基，首轮拟合", flush=True)
+    with open_video(source) as (capture, fps), tracker:
         target.parent.mkdir(parents=True, exist_ok=True)
         # Only remove a partial file opened exclusively by this invocation.
         output = target.open("x", encoding="utf-8", newline="")

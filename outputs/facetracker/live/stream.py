@@ -7,14 +7,13 @@ import time
 import traceback
 from collections import deque
 
-import cv2
-
-from ..epic import tracker_session
+from ..inference import tracker_session
 from ..settings import LANDMARKS
 from ..ue.live_rig import LiveRig
 from .frames import PreviewPacket
 from .options import LiveOptions
 from .solver import LiveFit
+from .source import FrameSource
 
 
 class Stream:
@@ -60,7 +59,7 @@ class Stream:
     def run(self):
         try:
             self.stage("正在加载人脸追踪模型", "DirectML    /    本地计算")
-            with tracker_session(self.args.repo) as (_, model, tongue):
+            with tracker_session() as (model, tongue):
                 self.raw_names = tuple(model.names)
                 print("Tracker", model.backend, flush=True)
                 if self.stop.is_set():
@@ -81,16 +80,9 @@ class Stream:
             self.events.put(("end", None))
 
     def capture(self, fit):
-        from capture import FrameSource  # Loaded after tracker_session opens.
-
-        class Source(FrameSource):
-            def open(self, backend):
-                # Prefer the physical camera's DirectShow MJPEG format at 720p30.
-                return super().open(cv2.CAP_DSHOW if backend == cv2.CAP_MSMF else cv2.CAP_MSMF)
-
         args = self.args
         video = args.video is not None
-        src = Source(args.video, args.camera, self.stop)
+        src = FrameSource(args.video, args.camera, self.stop)
         self.stage(
             "正在打开视频" if video else "正在连接摄像头",
             "请正对镜头，睁眼、放松并自然闭嘴，保持约半秒",

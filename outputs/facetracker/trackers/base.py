@@ -3,13 +3,11 @@
 import math
 from abc import ABC, abstractmethod
 from contextlib import ExitStack
-from pathlib import Path
 from typing import Self
 
 import numpy as np
 
-from ..epic import tracker_session
-from ..settings import REPO
+from ..inference import tracker_session
 from .frame import Format, Method, State, TrackerFrame
 
 
@@ -19,8 +17,7 @@ class ImageTracker(ABC):
     format: Format
     method: Method | None = None
 
-    def __init__(self, *, repo: Path | str = REPO):
-        self.repo = Path(repo).expanduser().resolve()
+    def __init__(self):
         self.state: State = "closed"
         self.names: tuple[str, ...] = ()
         self._resources: ExitStack | None = None
@@ -29,8 +26,10 @@ class ImageTracker(ABC):
         if self._resources is not None:
             raise RuntimeError("This tracker is already open")
         with ExitStack() as resources:
-            self._solver, self._model, detector = resources.enter_context(
-                tracker_session(self.repo, arkit=self.format == "arkit52")
+            self._model, detector = resources.enter_context(
+                tracker_session(
+                    arkit=self.format == "arkit52", landmarks_only=self.method == "landmark"
+                )
             )
             self._start(resources, detector)
             self._resources = resources.pop_all()
@@ -49,7 +48,7 @@ class ImageTracker(ABC):
             try:
                 resources.close()
             finally:
-                self._model = self._solver = None
+                self._model = None
                 self._clear(keep_neutral=False)
 
     def reset(self):

@@ -1,0 +1,1532 @@
+{
+  "CTRL_expressions_browDownL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_browDownR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_browLateralL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_browLateralR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_browRaiseInL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_browRaiseInR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_browRaiseOuterL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_browRaiseOuterR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_earUpL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_earUpR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeBlinkL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeBlinkR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeCheekRaiseL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_eyeCheekRaiseR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_eyeFaceScrunchL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_eyeFaceScrunchR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_eyeLidPressL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLidPressR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLookDownL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLookDownR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLookLeftL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLookLeftR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLookRightL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLookRightR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLookUpL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLookUpR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLowerLidDownL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLowerLidDownR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLowerLidUpL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeLowerLidUpR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeParallelLookDirection": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyePupilNarrowL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyePupilNarrowR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyePupilWideL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyePupilWideR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeRelaxL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeRelaxR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeSquintInnerL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_eyeSquintInnerR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_eyeUpperLidUpL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeUpperLidUpR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyeWidenL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_eyeWidenR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_eyelashesDownINL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyelashesDownINR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyelashesDownOUTL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyelashesDownOUTR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyelashesUpINL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyelashesUpINR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyelashesUpOUTL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_eyelashesUpOUTR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawBack": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawChinCompressL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawChinCompressR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawChinRaiseDL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawChinRaiseDR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawChinRaiseUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawChinRaiseUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawClenchL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawClenchR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawFwd": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawLeft": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_jawOpen": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_jawOpenExtreme": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_jawRight": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCheekBlowL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCheekBlowR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCheekSuckL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCheekSuckR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCornerDepressL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthCornerDepressR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthCornerDownL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthCornerDownR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthCornerNarrowL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthCornerNarrowR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthCornerPullL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthCornerPullR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthCornerRounderDL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCornerRounderDR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCornerRounderUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCornerRounderUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCornerSharpenDL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCornerSharpenDR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCornerSharpenUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCornerSharpenUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthCornerUpL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthCornerUpR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthCornerWideL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthCornerWideR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthDimpleL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 4
+  },
+  "CTRL_expressions_mouthDimpleR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 4
+  },
+  "CTRL_expressions_mouthDown": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthFunnelDL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthFunnelDR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthFunnelUL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthFunnelUR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLeft": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsBlowL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsBlowR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsPressL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLipsPressR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLipsPullDL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsPullDR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsPullUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsPullUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsPurseDL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsPurseDR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsPurseUL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsPurseUR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsPushDL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsPushDR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsPushUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsPushUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsStickyLPh1": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsStickyLPh2": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsStickyLPh3": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsStickyRPh1": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsStickyRPh2": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsStickyRPh3": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsThickDL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsThickDR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsThickInwardDL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsThickInwardDR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsThickInwardUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsThickInwardUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsThickUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsThickUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsThinDL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsThinDR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsThinInwardDL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsThinInwardDR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsThinInwardUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsThinInwardUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsThinUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsThinUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthLipsTightenDL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLipsTightenDR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLipsTightenUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLipsTightenUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLipsTogetherDL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsTogetherDR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsTogetherUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsTogetherUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsTowardsDL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsTowardsDR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsTowardsUL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLipsTowardsUR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLowerLipBiteL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLowerLipBiteR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLowerLipDepressL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLowerLipDepressR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLowerLipRollInL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLowerLipRollInR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLowerLipRollOutL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLowerLipRollOutR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthLowerLipShiftLeft": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLowerLipShiftRight": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLowerLipTowardsTeethL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthLowerLipTowardsTeethR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthPressDL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthPressDR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthPressUL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthPressUR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthRight": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthSharpCornerPullL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 4
+  },
+  "CTRL_expressions_mouthSharpCornerPullR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 4
+  },
+  "CTRL_expressions_mouthStickyDC": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStickyDINL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStickyDINR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStickyDOUTL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStickyDOUTR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStickyUC": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStickyUINL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStickyUINR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStickyUOUTL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStickyUOUTR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStretchL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthStretchLipsCloseL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStretchLipsCloseR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthStretchR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 3
+  },
+  "CTRL_expressions_mouthUp": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthUpperLipBiteL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthUpperLipBiteR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthUpperLipRaiseL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthUpperLipRaiseR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 10.0,
+    "slope": 1000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthUpperLipRollInL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthUpperLipRollInR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthUpperLipRollOutL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthUpperLipRollOutR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 2
+  },
+  "CTRL_expressions_mouthUpperLipShiftLeft": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthUpperLipShiftRight": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthUpperLipTowardsTeethL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_mouthUpperLipTowardsTeethR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckDigastricDown": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckDigastricUp": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckMastoidContractL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckMastoidContractR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckStretchL": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckStretchR": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckSwallowPh1": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckSwallowPh2": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckSwallowPh3": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckSwallowPh4": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckThroatDown": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckThroatExhale": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckThroatInhale": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_neckThroatUp": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseNasolabialDeepenL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseNasolabialDeepenR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseNostrilCompressL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseNostrilCompressR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseNostrilDepressL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseNostrilDepressR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseNostrilDilateL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseNostrilDilateR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseWrinkleL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseWrinkleR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseWrinkleUpperL": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_noseWrinkleUpperR": {
+    "method": "ONE_EURO",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethBackD": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethBackU": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethDownD": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethDownU": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethFwdD": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethFwdU": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethLeftD": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethLeftU": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethRightD": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethRightU": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethUpD": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_teethUpU": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueBendDown": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueBendUp": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueDown": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueIn": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueLeft": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueNarrow": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueOut": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tonguePress": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueRight": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueRoll": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueThick": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueThin": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueTipDown": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueTipLeft": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueTipRight": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueTipUp": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueTwistLeft": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueTwistRight": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueUp": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "CTRL_expressions_tongueWide": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "HeadOrientation": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "HeadTranslationX": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "HeadTranslationY": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  },
+  "HeadTranslationZ": {
+    "method": "ROLLING_AVERAGE",
+    "min_cutoff": 5.0,
+    "slope": 5000.0,
+    "window": 1
+  }
+}

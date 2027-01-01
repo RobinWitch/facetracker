@@ -1,2 +1,8 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
+*.dll binary
+*.npz binary
+*.onnx binary
+outputs/facetracker/inference/models/FaceDetector.onnx filter=lfs diff=lfs merge=lfs -text
+outputs/facetracker/inference/models/HeadPoseTracker.onnx filter=lfs diff=lfs merge=lfs -text
+outputs/facetracker/inference/models/GenericRigSolver.onnx filter=lfs diff=lfs merge=lfs -text

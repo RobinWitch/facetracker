@@ -1,101 +1,89 @@
-# 运行环境与预检
+# 安装、模型与可选 UE 环境
 
-[项目入口](../README.md) · [Tracker API](../facetracker/README.md)
+[项目入口](../README.md) · [Tracker API](../facetracker/README.md) · [数据格式](data.md)
 
-## 按目标选择依赖
+## 首次安装
 
-| 目标 | 所需组件 |
-|---|---|
-| MetaHuman 251 | Windows x64、Python 3.11+、NumPy、SciPy、EpicMonoLive、DirectML。命令行视频解码使用 OpenCV。 |
-| ARKit 52 · A | MetaHuman 图像推理所需组件和本包的 `mh_to_arkit.py`。已有 raw 数据可直接调用 `CurveTracker`。 |
-| ARKit 52 · B | EpicMonoLive 的 GPU 关键点分支、pywin32、UE 5.8、MetaHuman 资产、FaceBench。 |
-| 四路预览 | 完整图像推理、UE 白模、pywin32、OpenCV、Pillow、ModernGL、Numba、微软雅黑。保存录制时使用 PyAV 和 libx264。 |
-| 离线 A/B 评测 | 独立 GPU 关键点分支和 UE。生成对比视频还需绘制组件和 PATH 中带 libx264 的 FFmpeg。`--no-video` 省略绘制和编码。 |
-| 仅处理 raw CSV | [mh_to_arkit.py](../mh_to_arkit.py) 可单文件使用，只依赖 Python 标准库。 |
-
-验证环境使用 Windows、Python 3.13、UE 5.8.1、NumPy 2.4.4、SciPy 1.17.1、OpenCV 4.13 和 ONNX Runtime DirectML 1.24.4。实际部署请让 EpicMonoLive 运行库与解释器架构和 Python ABI 匹配。
-
-## 外部组件
-
-图像跟踪依赖 [RobinWitch/metahuman_facetracker 的 EpicMonoLive](https://github.com/RobinWitch/metahuman_facetracker/tree/611b30688a56d79085f84c2552cde2854c90440a/outputs/EpicMonoLive)。本仓库不含模型缓存、原生运行库、UE 资产或录像。已有兼容后端时可直接配置其路径。
-
-首次使用可在 **facetracker 仓库根目录** 运行以下命令。需要 Git 和 Git LFS。这里只检出用到的后端目录，提交号对应本项目验证过的版本。
+只需要当前仓库。推荐 Windows 10/11 x64、Python 3.13 x64、支持 AVX2 的 CPU、支持 DirectML 的 GPU 以及 Microsoft Visual C++ x64 运行库。安装 Git 和 Git LFS 后，从准备存放项目的目录运行。
 
 ```powershell
-git clone --filter=blob:none --sparse https://github.com/RobinWitch/metahuman_facetracker.git arkit_tracker
-git -C arkit_tracker checkout --detach 611b30688a56d79085f84c2552cde2854c90440a
-git -C arkit_tracker sparse-checkout set outputs/EpicMonoLive
-git -C arkit_tracker lfs pull --include="outputs/EpicMonoLive/Models.zip"
+git lfs install
+git clone https://github.com/RobinWitch/facetracker.git
+Set-Location .\facetracker
+.\Setup.cmd
 ```
 
-`repo` 可指向含 `solver.py` 的 EpicMonoLive 目录，也可指向后端仓库根目录。默认布局如下。
+[Setup.cmd](../../Setup.cmd) 在仓库根目录创建 `.venv`，拉取尚未检出的 LFS 模型，核对文件，安装 [requirements.txt](../requirements.txt)，然后检查三条独立跟踪路径。首次创建环境时可以显式指定解释器，例如 `.\Setup.cmd "D:\Python313\python.exe"`。如果已有完整权重的离线源码包，解压后直接运行安装脚本即可。首次安装 Python 包需要网络或本机可用的 wheel 缓存。
 
-```text
-arkit_tracker/
-└─ outputs/EpicMonoLive/
-   ├─ solver.py, epic_assets.py, gpu_models.py, smoothing.json
-   ├─ sampling.dll, gpu_tracker.dll
-   ├─ Models.zip
-   ├─ capture.py                                     四路预览
-   ├─ arkit.py                                       可选诊断对照
-   ├─ arkit_tongue.py, Models/tongue_keypoint.onnx    可选舌头分类
-   └─ .venv/Lib/site-packages/                       可选兼容运行库
-```
-
-- 本包调用 `solver.MonoSolver`、`model.step`、`model.head_pose`、`model.gpu.landmarks` 等接口。任意 2D 关键点网络需要先适配点序、头姿和相机模型。
-- 公开版后端即可运行两种格式、四路预览和离线对比。`arkit.py` 仅供 `facetracker.track` 额外记录旧映射。Live Link Face CSV 由本项目直接写出。
-- 公开版没有单独的舌头分类器。未安装时，A 保留曲线反解的 `tongueOut`，独立 B 的该通道为零。兼容后端同时提供 `arkit_tongue.py` 和 `Models/tongue_keypoint.onnx` 时自动启用图像分类。
-- `Models.zip` 需要 `rig.json`、`GenericTracker/FaceDetector.onnx`、`RealtimeMono/HeadPoseTracker.onnx`、`RealtimeMono/GenericRigSolver.onnx`。如外部工程缺少缓存，按其说明设置 `UE_ENGINE_ROOT`，在 EpicMonoLive 环境运行自带的 `epic_assets.py`。预检按已有缓存判断就绪状态。
-- 人脸初始化和头姿求解使用 `sampling.dll`。独立 B 及离线评测还要求 `gpu_tracker.dll` 和 DirectML GPU 分支可用。GPU 分支准备失败时，原后端可能回退到 CPU 裁剪，此时 MetaHuman 和 A 仍可用，独立 B 会报错。
-- 若 `.venv/Lib/site-packages` 存在，适配器会把它加入模块路径。一个 Python 进程只绑定一个 EpicMonoLive 工程，切换工程请重启进程。
-- B 与白模工具使用 `MetaHumanCharacter/Content/Face` 下的 `SKM_Face`、`PA_MetaHuman_ARKit_Mapping`、`ABP_Face_PostProcess` 及 `IdentityTemplate/face_landmarks.json`。首次运行会把 [RigBench](../facetracker/RigBench/) 复制到工作目录并编译 FaceBench。需配置 UE 可用的 MSVC 和 Windows SDK。更换引擎版本时用新的工作目录，或通过 `Run_AB.cmd 视频路径 --build` 强制编译。
-
-## 路径配置
-
-从 **facetracker 仓库根目录** 进入 `outputs` 后，在独立的 Python 环境内安装依赖。确保该环境使用 `onnxruntime-directml`，避免同时安装共享 `onnxruntime` 导入名的 CPU 版。已有本机配置时保留原文件。
+以下命令从仓库根目录执行。把 `take.mp4` 换成一段开头约半秒为自然正脸的视频。
 
 ```powershell
+.\.venv\Scripts\python.exe -m pytest -q
 Set-Location .\outputs
-python -m pip install -r .\requirements.txt
-if (-not (Test-Path .\paths.local.ini)) { Copy-Item .\paths.example.ini .\paths.local.ini }
+.\Check_Environment.cmd --target trackers
+.\Export_Tracker.cmd .\take.mp4 --format metahuman --csv .\mh.csv
+.\Export_Tracker.cmd .\take.mp4 --format arkit52 --method curve --csv .\a.csv
+.\Export_Tracker.cmd .\take.mp4 --format arkit52 --method landmark --first --csv .\b.csv
 ```
 
-编辑 `paths.local.ini`。按上面方式检出后端时保留 `repo=..\arkit_tracker`，使用其他位置时改为实际路径。运行 B 或白模工具前先设置 `engine`。`.cmd` 读取 `python`，直接执行 `python -m` 时使用终端当前解释器。以下示例展示如何指定其他绝对路径。
+从 `outputs` 调用 Python 模块时，使用 `..\.venv\Scripts\python.exe -m facetracker.export --help`。若已有独立的 Python 环境，可以在该环境中运行 `python -m pip install -r .\requirements.txt`，再配置启动脚本使用的解释器。请让 `onnxruntime-directml` 独占 `onnxruntime` 导入名，避免和 CPU 或 CUDA 发行包同时安装。
+
+## 权重和默认状态
+
+[推理模块](../facetracker/inference/) 只从包内相对路径加载资源。推理过程无需联网。程序会对照 [manifest.json](../facetracker/inference/models/manifest.json) 检查文件长度与 SHA-256。进入 Git 仓库根目录运行 `git lfs ls-files` 可看到三份主模型。若收到指针文件，执行 `git lfs pull` 后再预检。
+
+| 文件 | 保存方式 | 使用方 |
+|---|---|---|
+| `FaceDetector.onnx`、`HeadPoseTracker.onnx` | Git LFS | 三条路径共用的人脸检测、1,573 个点和头姿 |
+| `GenericRigSolver.onnx` | Git LFS | MetaHuman 和 A 的 174 维 GUI 控制推理 |
+| `tongue_keypoint.onnx` | Git | A、B 共用的口部分类器 |
+| `rig.json`、`smoothing.json` | Git | 标准头部模板、GUI 到 251 条 raw 的映射和默认滤波参数 |
+| `landmark_basis.npz` | Git | B 首轮拟合的标准探针、通道名、点序和拟合掩码 |
+| `sampling.dll`、`gpu_tracker.dll` | Git | Win64 图像采样、头部平移求解和 D3D12 裁剪 |
+
+标准探针来自 UE 5.8.1 的参考白模。个人中性参考在跟踪时根据输入重新建立。录像、个人校准、UE 编译缓存和本机配置均不随仓库分发。权重来源及文件结构见[模型说明](../facetracker/inference/models/README.md)。
+
+## 可选的 UE 5.8 反馈与白模工具
+
+| 任务 | 运行条件 |
+|---|---|
+| MetaHuman、A、B 首轮 | 上面的 Python 与 DirectML 环境，无需 UE |
+| B 二次反馈 | UE 5.8、MetaHuman 资产、MSVC、Windows SDK、pywin32 |
+| [四路白模预览](comparison.md) | 上述 UE 环境及 Pillow、ModernGL、Numba、微软雅黑。按 V 录制还需要 PyAV 与 libx264 |
+| [离线对比](comparison.md) | 上述 UE 环境。对比视频需要 PATH 中带 libx264 的 FFmpeg，`--no-video` 可省略编码 |
+| [已有 raw CSV 转换](../使用说明.md) | `mh_to_arkit.py` 可以单文件使用，只依赖 Python 标准库 |
+
+B 单路默认检测 `UnrealEditor-Cmd.exe` 和 `face_landmarks.json`。两者都存在时启用二次反馈，否则使用内置变形基。明确指定 `--first` 或 `refine=False` 会固定使用内置变形基。指定 `--refine` 或 `refine=True` 会强制启用 UE，缺少环境时直接报告错误。四路预览及离线评测还要渲染或测量真实白模，始终需要 UE。
+
+UE 需包含 `MetaHumanCharacter/Content/Face` 下的 `SKM_Face`、`PA_MetaHuman_ARKit_Mapping`、`ABP_Face_PostProcess` 和 `IdentityTemplate/face_landmarks.json`。首次运行会把 [RigBench](../facetracker/RigBench/) 的源码复制到工作目录并编译 FaceBench。更换引擎后请切换工作目录或使用 `Run_AB.cmd 视频路径 --build`。
+
+## 可选本机配置
+
+正常运行三条独立跟踪路径无需配置文件。若要指定非默认 UE 位置或其他解释器，在 `outputs` 目录把 [paths.example.ini](../paths.example.ini) 复制为 `paths.local.ini`，取消需要的行前面的注释并填写路径。保存为 UTF-8，路径不加引号。升级已有安装时，若本地 `python` 指向旧环境，可以删去这一行，让启动脚本自动选用 `.venv`。
 
 ```ini
 [paths]
-python=D:\envs\faces\python.exe
-repo=D:\tracking\EpicMonoLive
 engine=D:\Epic Games\UE_5.8\Engine
 work=..\work
 ```
 
-| 配置项 | 环境变量 | 用途 |
+| 配置项 | 环境变量 | 作用 |
 |---|---|---|
-| `python` | `MH_AB_PYTHON` | 启动脚本所用 `python.exe` 的绝对路径。未指定时依次查找 `outputs/.venv`、项目根目录 `.venv`、PATH。 |
-| `repo` | `MH_AB_REPO` | EpicMonoLive 或对应工程根目录。未配置时尝试同级 `EpicMonoLive` 和项目根目录下的 `arkit_tracker`。 |
-| `engine` | `MH_AB_ENGINE` | UE 的 `Engine` 目录，应包含 `Binaries/Win64/UnrealEditor-Cmd.exe`。 |
-| `work` | `MH_AB_WORK` | 可写工作目录，保存编译缓存、临时网格与日志。默认 `../work`。 |
-| `samples` | `MH_AB_SAMPLES` | 可选。仅供无参数启动 `Run_AB.cmd` 时查找三段固定回归片段。 |
+| `python` | `MH_AB_PYTHON` | 供 CMD 启动脚本使用。未指定时依次查找 `outputs/.venv`、根目录 `.venv`、PATH |
+| `engine` | `MH_AB_ENGINE` | UE 的 `Engine` 目录。未指定时读取 `UE_ENGINE_ROOT`，再尝试 Program Files 中的 UE 5.8 |
+| `work` | `MH_AB_WORK` | 可写工作目录，保存编译缓存、临时网格和日志，默认 `../work` |
+| `samples` | `MH_AB_SAMPLES` | 可选，仅供无参数启动 `Run_AB.cmd` 时查找三段回归片段 |
 
-构造参数或命令行参数覆盖环境变量，环境变量覆盖本地配置。`repo`、`engine`、`work` 与 `samples` 的配置文件相对路径均以 `outputs` 为基准。环境变量建议用绝对路径。启动脚本在 UTF-8 配置里读取单行 `python=完整路径`，不需要引号。
+命令行或构造参数优先于环境变量，环境变量优先于配置文件。相对目录以 `outputs` 为基准，`python` 请填绝对路径。
 
-## 检查与定位
+## 定位问题
 
-```powershell
-.\Check_Environment.cmd --target metahuman
-.\Check_Environment.cmd --target curve
-.\Check_Environment.cmd --target landmark
-python -m pytest -q .\facetracker\tests
-```
+在 `outputs` 目录运行 `.\Check_Environment.cmd --target 目标`。`assets` 只校验仓库资源，`trackers` 检查三条独立跟踪路径，`all` 额外检查 UE、预览和离线视频。支持单独指定 `metahuman`、`curve`、`landmark`、`refine`、`preview` 或 `batch`。省略目标时，根据本机 UE 可用性选择 `all` 或 `trackers`。预检不会开启摄像头或推理，实际验收请用已知视频。
 
-省略 `--target` 会同时检查两种 Tracker、四路预览和离线对比。预检对所选目标返回退出码 0 或 1，仅检查文件和 Python 模块可发现性，不打开摄像头，不验证 GPU 实际推理。单元测试使用合成数据。部署验收还应使用一段已知视频执行[单路导出](../README.md)。
-
-| 现象 | 核查位置 |
+| 现象 | 建议检查 |
 |---|---|
-| 找不到 `solver.py` | `repo` 层级与 `Check_Environment.cmd` 打印的实际解析目录。 |
-| 找不到 DLL 或 DirectML 初始化失败 | 解释器架构、`onnxruntime/capi` 下的 `onnxruntime.dll` 与 `DirectML.dll`、EpicMonoLive 原生库和驱动。 |
-| UE 文件缺失或编译失败 | `engine` 指向 Engine 层，检查 MetaHuman 资产与 C++ 工具链。命令行启动可查看编译器输出。 |
-| 预览退出或白模无响应 | `work/live_preview.log`（窗口启动）、`work/live_ue.log` 和离线运行目录下的 `failure.log`。 |
-| B 一直没有有效帧 | 先看 `tracker.state`。`calibrating` 需要连续正脸中性参考，`lost` 需检查遮挡、图像质量与人脸可见度。 |
-| 只有录制失败 | 检查 PyAV、libx264 和磁盘可用空间。实时预览和单路 CSV 导出不需要录制编码器。 |
+| 权重只有约 130 字节 | Git LFS 未检出大文件。运行 `git lfs pull` 和 `.\Check_Environment.cmd --target assets` |
+| 加载 DLL 或 DirectML 失败 | 检查解释器是否为 x64、`onnxruntime/capi` 下的 `DirectML.dll` 与 `onnxruntime.dll`、VC++ 运行库和显卡驱动 |
+| UE 编译失败 | 核对 `engine` 指向 Engine 层、MetaHuman 资产、MSVC 和 Windows SDK。单路导出可用 `--first` |
+| B 暂时没有输出 | 查看 `tracker.state`。`calibrating` 需要连续正脸中性帧，`lost` 需检查遮挡和图像质量 |
+| 预览或离线评测退出 | 查看 `work/live_preview.log`、`work/live_ue.log` 和离线目录的 `failure.log` |

@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
-from facetracker.trackers import ARKit52Tracker, arkit52
+from facetracker.trackers import ARKit52Tracker
 from facetracker.trackers import base as tracker_base
 from facetracker.tracking import LandmarkTracker, Observations, geometry
 from facetracker.tracking.basis import LEVELS, POSE_COUNT
@@ -114,10 +114,10 @@ def test_public_b_accepts_landmarks_without_raw_curve_inference(face, monkeypatc
     closed = []
 
     @contextmanager
-    def session(repo, *, arkit):
-        assert arkit
+    def session(*, arkit, landmarks_only):
+        assert arkit and landmarks_only
         try:
-            yield None, model, None
+            yield model, None
         finally:
             closed.append("model")
 
@@ -128,14 +128,14 @@ def test_public_b_accepts_landmarks_without_raw_curve_inference(face, monkeypatc
         finally:
             closed.append("rig")
 
-    def observe(solver, source, image):
+    def observe(image, dt):
         return SimpleNamespace(values=None, position=np.zeros(3), rotation=ROT, score=1.0)
 
     monkeypatch.setattr(tracker_base, "tracker_session", session)
-    monkeypatch.setattr(arkit52, "landmark_step", observe)
+    model.step = observe
     monkeypatch.setitem(sys.modules, "facetracker.ue.live_rig", SimpleNamespace(LiveRig=use_rig))
     image = np.zeros((*HW, 3), np.uint8)
-    with ARKit52Tracker(method="landmark", subtract_neutral=True) as tracker:
+    with ARKit52Tracker(method="landmark", subtract_neutral=True, refine=True) as tracker:
         results = []
         for points in xy:
             model.points = points

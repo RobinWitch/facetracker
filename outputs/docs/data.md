@@ -10,7 +10,7 @@
 |---|---|
 | `frame` | 源视频帧号，从 0 开始。校准未完成或丢脸时跳过，后续帧号不重排。 |
 | `time_seconds` | `frame / fps`，起点为源视频第 0 帧。按标称帧率计算，建议恒定帧率输入。 |
-| `confidence` | EpicMonoLive 的人脸观测分数。 |
+| `confidence` | HeadPoseTracker 的人脸观测分数。 |
 | `position_x_cm`、`position_y_cm`、`position_z_cm` | UE Performance 根节点绝对平移，单位厘米。 |
 | `rotation_x`、`rotation_y`、`rotation_z`、`rotation_w` | UE Performance 根节点绝对旋转四元数。 |
 | `CTRL_expressions_*` 或 52 个 lowerCamelCase 名称 | MetaHuman raw 为原模型值，ARKit 取值在 0 到 1 之间。左、右沿用表演者的解剖侧。 |
@@ -49,7 +49,7 @@ Live Link Face 文件里的头部三轴旋转相对首个有效姿态，数值�
 - `data/frames.csv` 的联合键是 `clip` 与 `frame_zero_based`。`calibration=1` 表示用于脸型和静态残差校准的帧。离线批处理完成校准后可回算片头，故这里包含校准帧。单路流式接口不会回填。
 - `data/metrics.json` 保存方法级和分片统计。`B0` 表示首轮，`B` 表示 UE 顶点反馈后的结果。`*_NME_pct` 为预留点平均投影误差除以外眼角间距再乘 100。`*_raw_face_delta_mm` 是与原始 MetaHuman 白模的几何差异。
 
-`python -m facetracker.track 视频 --out 中间目录` 另存 `track0.npz` 等诊断数据。`valid` 是源帧号，`xy` 是 1,573 个像素点，`q` 是 XYZW 四元数，`A` 是曲线反解。仅当外部工程提供兼容的 `arkit.py` 时，才会附加其原映射的对照值 `current`。该命令只提取 B 的输入，不运行白模拟合。
+`python -m facetracker.track 视频 --out 中间目录` 另存 `track0.npz` 等诊断数据。`valid` 是源帧号，`xy` 是 1,573 个像素点，`q` 是 XYZW 四元数，`A` 是曲线反解，`current` 是[历史规则映射](../facetracker/offline/reference.py)的诊断对照值。该命令只提取 B 的输入，不运行白模拟合。
 
 ## 实时录制目录
 

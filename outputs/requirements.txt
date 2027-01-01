@@ -1,12 +1,12 @@
 # Windows x64. Python dependencies for both tracker formats and the comparison tools.
-# EpicMonoLive code, model cache, native libraries, UE and FFmpeg are separate. See docs/runtime.md.
-numpy
-scipy
-opencv-python
+# Includes the DirectML runtime used by the packaged Win64 libraries.
+numpy==2.4.4
+scipy==1.17.1
+opencv-python==4.13.0.92
 onnxruntime-directml==1.24.4
-pywin32
-Pillow
-moderngl
-numba
-av
-pytest
+pywin32==311
+Pillow==12.2.0
+moderngl==5.13.0
+numba==0.65.0
+av==16.1.0
+pytest==9.1.1

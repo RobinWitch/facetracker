@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
-from facetracker import ARKit52Tracker, MetaHumanTracker, TrackerFrame, epic
+from facetracker import ARKit52Tracker, MetaHumanTracker, TrackerFrame
 from facetracker.export import METADATA, arguments, write_frames
 from facetracker.trackers import base
 from scipy.spatial.transform import Rotation
@@ -25,17 +25,6 @@ def test_preflight_help_without_site_packages():
         check=True,
         capture_output=True,
     )
-
-
-def test_arkit_without_optional_backend_extensions(tmp_path, monkeypatch):
-    (tmp_path / "solver.py").touch()
-    closed = []
-    backend = SimpleNamespace(MonoSolver=lambda: SimpleNamespace(close=lambda: closed.append(True)))
-    monkeypatch.setattr(epic, "load_solver", lambda repo: backend)
-    with epic.tracker_session(tmp_path) as (solver, _, detector):
-        assert solver is backend and detector is None
-        assert epic.reference_mapper(tmp_path, ()) is None
-    assert closed == [True]
 
 
 @pytest.fixture
@@ -66,11 +55,12 @@ def model(monkeypatch):
     source = SyntheticModel()
 
     @contextmanager
-    def session(repo, *, arkit):
+    def session(*, arkit, landmarks_only):
+        assert not landmarks_only
         source.arkit = arkit
         source.entered += 1
         try:
-            yield None, source, None
+            yield source, None
         finally:
             source.exited += 1
 

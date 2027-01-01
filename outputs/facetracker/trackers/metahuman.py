@@ -4,7 +4,7 @@ from .base import ImageTracker
 
 
 class MetaHumanTracker(ImageTracker):
-    """BGR → EpicMonoLive → 251 CTRL_expressions_* controls and head pose.
+    """BGR → GenericRigSolver → 251 CTRL_expressions_* controls and head pose.
 
     The model supplies raw control order and temporal filtering. No ARKit
     projection, tongue override, neutral subtraction or white-mesh evaluation.

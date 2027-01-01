@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "engine": "5.8.1",
+  "files": {
+    "FaceDetector.onnx": {
+      "bytes": 12726584,
+      "sha256": "289e677ab0b8aabc7aba59977a549b66f10fa96bdcedd26530ef82fd12c7c06b"
+    },
+    "GenericRigSolver.onnx": {
+      "bytes": 47462403,
+      "sha256": "3200d472326ee375270a744f850a6494b538ef1a74a9d7b0b9aa4291be569663"
+    },
+    "HeadPoseTracker.onnx": {
+      "bytes": 64490751,
+      "sha256": "b44d53e81fac05c6300db47b6b48ac5c56146173e9caa05d4a89f809a65f9a3a"
+    },
+    "landmark_basis.npz": {
+      "bytes": 130022,
+      "sha256": "2ee06d68d54cdd455cb5dc4b199575c987cbbebdaabf90bd6a3a4fe8d29628a2"
+    },
+    "rig.json": {
+      "bytes": 72324,
+      "sha256": "0d01a1b965687dfa4f6130897e388aeb107a56759aa8615f71a6e393a2a00bd0"
+    },
+    "smoothing.json": {
+      "bytes": 34873,
+      "sha256": "574eca376abd0398fa93ee24ff72129ed40f4223b56448d5216a50d9148a903a"
+    },
+    "tongue_keypoint.onnx": {
+      "bytes": 2333357,
+      "sha256": "6f5f30d750dd2064af81227aecae27e6b05ed3d9940c4a986a9534b89589c605"
+    }
+  }
+}

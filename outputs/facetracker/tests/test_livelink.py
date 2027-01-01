@@ -1,4 +1,4 @@
-"""Live Link export must work with only the public EpicMonoLive backend."""
+"""Live Link export is independent of the image inference backend."""
 
 import csv
 

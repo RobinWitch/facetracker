@@ -2,6 +2,7 @@
 
 import numpy as np
 
+from .basis import LandmarkBasis
 from .geometry import Observations
 from .landmark import LandmarkTracker
 from .neutral import RestCoefficients
@@ -29,9 +30,11 @@ class NeutralWindow:
 def calibrated_observations(rig, landmarks, samples, hw, dt):
     """Use exactly the collected frames for identity, then restore actual timing."""
     points, quats, _ = map(np.asarray, zip(*samples, strict=True))
-    obs = Observations(
-        rig.steps, rig.sections, rig.ids, landmarks, points, quats, hw, 2.0 * len(samples)
-    )
+    window_fps = 2.0 * len(samples)
+    if isinstance(rig, LandmarkBasis):
+        obs = Observations.from_basis(rig, points, quats, hw, window_fps)
+    else:
+        obs = Observations(rig.steps, rig.sections, rig.ids, landmarks, points, quats, hw, window_fps)
     if not np.isfinite(obs.identity).all() or not obs.valid_camera:
         return None
     obs.fps = 1 / dt

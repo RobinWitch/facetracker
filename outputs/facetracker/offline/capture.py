@@ -6,9 +6,10 @@ from time import perf_counter_ns
 import cv2
 import numpy as np
 
-from ..epic import landmark_step, reference_mapper, tracker_session
+from ..inference import tracker_session
 from ..tracking import OUTPUT_KEYS, CurveTracker, TongueFilter
 from ..tracking.channels import TONGUE
+from .reference import ARKitMapper
 
 
 @contextmanager
@@ -80,8 +81,8 @@ def _capture_curves(path, model, curve_tracker, revised):
     return tracks, check_points, check_pose
 
 
-def _capture_landmarks(path, solver, model, detector, tracks, check_points, check_pose):
-    """Pass B decodes the same frames independently, including the optional tongue crop."""
+def _capture_landmarks(path, model, detector, tracks, check_points, check_pose):
+    """Pass B decodes the same frames independently, including the tongue crop."""
     model.reset()
     tongue = TongueFilter(detector) if detector is not None else None
     points, rotations, positions, scores = [], [], [], []
@@ -93,7 +94,7 @@ def _capture_landmarks(path, solver, model, detector, tracks, check_points, chec
         for index, image in frames(capture):
             decoded += 1
             start = perf_counter_ns()
-            face = landmark_step(solver, model, image)
+            face = model.step(image, dt=1 / fps, landmarks_only=True)
             elapsed = (perf_counter_ns() - start) * 1e-6
             if face is None:
                 if tongue is not None:
@@ -134,20 +135,16 @@ def _capture_landmarks(path, solver, model, detector, tracks, check_points, chec
     print("cross-pass max delta xy/q", max_xy, max_pose, flush=True)
 
 
-def collect(repo, videos, out, revised=True, *, include_reference=False):
+def collect(videos, out, revised=True, *, include_reference=False):
     cv2.setNumThreads(1)
     out.mkdir(exist_ok=True, parents=True)
-    with tracker_session(repo) as (solver, model, detector):
-        if model.gpu is None:
-            raise RuntimeError("The independent landmark pass requires the EpicMonoLive GPU backend")
+    with tracker_session() as (model, detector):
         tracker = CurveTracker(model.names)
-        reference = reference_mapper(repo, model.names) if include_reference else None
-        if include_reference and reference is None:
-            print("Optional EpicMonoLive mapper not installed. Omitting 'current'.", flush=True)
+        reference = ARKitMapper(model.names) if include_reference else None
         print("Tracker", model.backend, "bound curves", len(tracker.bound), flush=True)
         for index, path in enumerate(videos):
             data, points, poses = _capture_curves(path, model, tracker, revised)
-            _capture_landmarks(path, solver, model, detector, data, points, poses)
+            _capture_landmarks(path, model, detector, data, points, poses)
             print(
                 path.name,
                 len(data["valid"]),

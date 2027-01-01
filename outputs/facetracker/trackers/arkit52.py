@@ -4,9 +4,9 @@ from pathlib import Path
 
 import numpy as np
 
-from ..epic import landmark_step
-from ..settings import ENGINE, LANDMARKS, REPO
+from ..settings import ENGINE, LANDMARKS, has_unreal_rig
 from ..tracking import OUTPUT_KEYS, CurveTracker, RestCoefficients, TongueFilter
+from ..tracking.basis import LandmarkBasis
 from ..tracking.calibration import NeutralWindow, calibrated_observations, landmark_profiles
 from .base import ImageTracker
 from .frame import Method
@@ -16,7 +16,8 @@ class ARKit52Tracker(ImageTracker):
     """BGR → 52 named coefficients and a separate head pose.
 
     method="curve" (A) inverts the MetaHuman projector and needs no UE process.
-    method="landmark" (B) reads points and head pose, then fits a UE rig basis.
+    method="landmark" (B) fits points to rig probes. refine=False uses the shipped basis.
+    With refine=None the optional feedback pass runs when the UE face rig is available.
     B always collects a frontal reference. A does so only for neutral subtraction.
     """
 
@@ -26,23 +27,24 @@ class ARKit52Tracker(ImageTracker):
         self,
         *,
         method: Method,
-        repo: Path | str = REPO,
         engine: Path | str = ENGINE,
         subtract_neutral: bool = False,
         correct_shape: bool = True,
-        refine: bool = True,
+        refine: bool | None = None,
         revised: bool = True,
     ):
-        super().__init__(repo=repo)
+        super().__init__()
         if method not in ("curve", "landmark"):
             raise ValueError("method must be 'curve' or 'landmark'")
-        if method == "curve" and (not correct_shape or not refine):
+        if method == "curve" and (not correct_shape or refine is not None):
             raise ValueError("correct_shape and refine apply to method='landmark' only")
         self.method = method
         self.engine = Path(engine).expanduser().resolve()
         self.subtract_neutral = subtract_neutral
         self.correct_shape = correct_shape
-        self.refine = refine
+        self.refine = method == "landmark" and (
+            has_unreal_rig(self.engine) if refine is None else refine
+        )
         self.revised = revised
         self.names = OUTPUT_KEYS
 
@@ -51,15 +53,13 @@ class ARKit52Tracker(ImageTracker):
         self._tongue = TongueFilter(detector) if detector is not None else None
         if self.method == "curve":
             self._curve = CurveTracker(self._model.names)
-        else:
-            if self._model.gpu is None:
-                raise RuntimeError(
-                    "ARKit landmark tracking requires EpicMonoLive's GPU landmark backend"
-                )
+        elif self.refine:
             from ..ue.live_rig import LiveRig
 
             # The protocol includes a raw-name header. B sends only ARKit weights.
             self._rig = resources.enter_context(LiveRig(self.engine, self._model.names))
+        else:
+            self._rig = LandmarkBasis.load()
         self._window = NeutralWindow()
         self._clear(keep_neutral=False)
 
@@ -73,11 +73,6 @@ class ARKit52Tracker(ImageTracker):
         self._history = (None, None)
         if not keep_neutral:
             self._rest = self._fitter = None
-
-    def _observe(self, image, dt):
-        if self.method == "curve":
-            return super()._observe(image, dt)
-        return landmark_step(self._solver, self._model, image)
 
     def _weights(self, face, image, dt):
         points = self._model.points

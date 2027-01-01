@@ -19,7 +19,6 @@ from .settings import (
     WORK,
     add_common_arguments,
     configure_process,
-    epic_directory,
 )
 
 SAMPLE_FILES = ("default.wmv", "2015-10-15-15-14.avi", "changeLighting.wmv")
@@ -68,7 +67,7 @@ def _evaluate(root, engine, project, output, count, revised):
 
 
 def run(args):
-    engine, repo = args.engine.resolve(), args.repo.resolve()
+    engine = args.engine.resolve()
     if not args.videos and SAMPLES is None:
         raise ValueError("请把视频拖到 Run_AB.cmd 上，或在终端运行 Run_AB.cmd take.mp4。")
     clips = [p.resolve() for p in args.videos] or [SAMPLES / name for name in SAMPLE_FILES]
@@ -77,7 +76,6 @@ def run(args):
     for path in (
         engine / "Binaries/Win64/UnrealEditor-Cmd.exe",
         engine / LANDMARKS,
-        epic_directory(repo) / "solver.py",
         *clips,
     ):
         if not path.is_file():
@@ -98,7 +96,7 @@ def run(args):
     print("A/B solvers:", "revised" if revised else "legacy", flush=True)
     with tempfile.TemporaryDirectory(dir=WORK, prefix="ab_") as tmp, mesh_session():
         root = Path(tmp)
-        collect(repo, clips, root, revised=revised)
+        collect(clips, root, revised=revised)
         _evaluate(root, engine, project, output, len(clips), revised)
         evaluate(root, output / "data", engine / LANDMARKS, len(clips), revised=revised)
         if not args.no_video:

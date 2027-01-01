@@ -14,9 +14,9 @@ State = Literal["closed", "ready", "calibrating", "tracking", "lost"]
 class TrackerFrame:
     """One valid source frame. Arrays are owned by the caller and survive the next step.
 
-    names and values have the same order. The head transform is EpicMonoLive's
+    names and values have the same order. The head transform gives the
     absolute UE Performance root pose. It is separate from the expression channels.
-    confidence is the model's face score, not a per-channel uncertainty estimate.
+    confidence is the model's face score for the whole observation.
     """
 
     format: Format

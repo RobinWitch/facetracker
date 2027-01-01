@@ -25,11 +25,12 @@ def _location(key, default):
 
 
 WORK = _location("work", WORKSPACE / "work")
-REPO = _location(
-    "repo", WORKSPACE if (OUTPUTS / "EpicMonoLive").is_dir() else WORKSPACE / "arkit_tracker"
-)
 ENGINE = _location(
-    "engine", Path(os.getenv("ProgramFiles", "C:/Program Files")) / "Epic Games/UE_5.8/Engine"
+    "engine",
+    Path(
+        os.getenv("UE_ENGINE_ROOT")
+        or Path(os.getenv("ProgramFiles", "C:/Program Files")) / "Epic Games/UE_5.8/Engine"
+    ),
 )
 SAMPLES = _location("samples", None)
 LANDMARKS = Path(
@@ -39,12 +40,9 @@ RECORDINGS = OUTPUTS / "recordings"
 MODES = ("original", "subtract", "rescale")
 
 
-def epic_directory(repo):
-    """Accept either the tracker checkout or EpicMonoLive itself."""
-    folder = Path(repo).expanduser().resolve()
-    if (folder / "solver.py").is_file() or folder.name.casefold() == "epicmonolive":
-        return folder
-    return folder / "outputs/EpicMonoLive"
+def has_unreal_rig(engine):
+    """Select the feedback pass only when the editor and face assets are installed."""
+    return (engine / "Binaries/Win64/UnrealEditor-Cmd.exe").is_file() and (engine / LANDMARKS).is_file()
 
 
 def configure_process():
@@ -56,9 +54,6 @@ def configure_process():
 
 def add_common_arguments(parser):
     parser.add_argument(
-        "--repo", type=Path, default=REPO, help="EpicMonoLive 目录或其 arkit_tracker 根目录"
-    )
-    parser.add_argument(
-        "--engine", type=Path, default=ENGINE, help="UE 5.8 的 Engine 目录，B 和白模预览使用"
+        "--engine", type=Path, default=ENGINE, help="UE 5.8 的 Engine 目录，B 二次反馈和白模对比使用"
     )
     parser.add_argument("--legacy", action="store_true", help="关闭 ARKit 收嘴和视线修正")

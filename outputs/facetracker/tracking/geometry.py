@@ -106,9 +106,21 @@ class Observations:
 
     def __init__(self, xyz, sections, ids, landmarks, xy, quat, hw, fps):
         self.group, self.obs, self.idx, self.fit = correspondence(xyz[0], sections, ids, landmarks)
+        self._initialize(xyz[0], xy, quat, hw, fps)
+
+    @classmethod
+    def from_basis(cls, basis, xy, quat, hw, fps):
+        """The compact probes are already in observation order. No mesh lookup is needed."""
+        obj = cls.__new__(cls)
+        obj.group, obj.obs, obj.fit = basis.groups, basis.indices, basis.fit
+        obj.idx = np.arange(len(obj.obs))
+        obj._initialize(basis.steps[0], xy, quat, hw, fps)
+        return obj
+
+    def _initialize(self, rest, xy, quat, hw, fps):
         self.test = (~self.fit) & (self.group != "anchor")
         self.fps = fps
-        self.neutral = xyz[0, self.idx].astype(float)
+        self.neutral = rest[self.idx].astype(float)
         self.y = xy[:, self.obs]
         self.R = Rotation.from_quat(quat).as_matrix()
         self.span = np.linalg.norm(self.y[:, 0] - self.y[:, 2], axis=1)
